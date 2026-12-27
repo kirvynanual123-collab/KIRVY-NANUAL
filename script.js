@@ -2,367 +2,299 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
 
 import {
-    getAuth,
-    createUserWithEmailAndPassword,
-    signInWithEmailAndPassword,
-    GoogleAuthProvider,
-    signInWithPopup,
-    updateProfile,
-    sendPasswordResetEmail
+  getAuth,
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  GoogleAuthProvider,
+  signInWithPopup,
+  updateProfile,
+  sendPasswordResetEmail
 } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
 
-
-// =====================================
 // FIREBASE CONFIGURATION
-// =====================================
-
 const firebaseConfig = {
-    apiKey: "AIzaSyAFBGnkWbUq59kTuJEWmYJUyQ4gvIh99hs",
-    authDomain: "kirvy-83c1d.firebaseapp.com",
-    projectId: "kirvy-83c1d",
-    storageBucket: "kirvy-83c1d.firebasestorage.app",
-    messagingSenderId: "504900507555",
-    appId: "1:504900507555:web:692f3b3c2a59f34c99ec16",
-    measurementId: "G-82EVKJ6VVS"
+  apiKey: "AIzaSyAFBGnkWbUq59kTuJEWmYJUyQ4gvIh99hs",
+  authDomain: "kirvy-83c1d.firebaseapp.com",
+  projectId: "kirvy-83c1d",
+  storageBucket: "kirvy-83c1d.firebasestorage.app",
+  messagingSenderId: "504900507555",
+  appId: "1:504900507555:web:692f3b3c2a59f34c99ec16",
+  measurementId: "G-82EVKJ6VVS"
 };
 
+// GOOGLE SITES LANDING PAGE
+const LANDING_PAGE_URL =
+  "https://sites.google.com/view/kirvynanual/home";
 
-// =====================================
 // INITIALIZE FIREBASE
-// =====================================
-
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
-
 const googleProvider = new GoogleAuthProvider();
 
+// HTML ELEMENTS
+const authForm = document.getElementById("authForm");
+const fullName = document.getElementById("fullName");
+const email = document.getElementById("email");
+const password = document.getElementById("password");
+const message = document.getElementById("message");
 
-// =====================================
-// REDIRECT URL
-// =====================================
+const submitButton = document.getElementById("submitButton");
+const googleButton = document.getElementById("googleButton");
 
-// Replace with your actual Starbucks landing page URL.
-const LANDING_PAGE_URL = "YOUR-LANDING-PAGE-URL";
-
-
-// =====================================
-// ELEMENTS
-// =====================================
-
-const signupForm = document.getElementById("signupForm");
-const loginForm = document.getElementById("loginForm");
+const signupTab = document.getElementById("signupTab");
+const loginTab = document.getElementById("loginTab");
 
 const formTitle = document.getElementById("formTitle");
 const formSubtitle = document.getElementById("formSubtitle");
-const switchText = document.getElementById("switchText");
 
-const messageBox = document.getElementById("message");
+const nameField = document.getElementById("nameField");
+const forgotPassword = document.getElementById("forgotPassword");
 
-const signupBtn = document.getElementById("signupBtn");
-const loginBtn = document.getElementById("loginBtn");
-const googleBtn = document.getElementById("googleBtn");
+const switchNote = document.getElementById("switchNote");
+const switchButton = document.getElementById("switchButton");
 
+let isSignup = true;
+let isLoading = false;
 
-// =====================================
-// MESSAGES
-// =====================================
-
-function showMessage(message, type = "error") {
-    messageBox.textContent = message;
-    messageBox.className = `message ${type}`;
+// DISPLAY MESSAGE
+function showMessage(text, success = false) {
+  message.textContent = text;
+  message.className = success
+    ? "message success"
+    : "message";
 }
 
-function clearMessage() {
-    messageBox.textContent = "";
-    messageBox.className = "message";
-}
-
-
-// =====================================
-// FORM SWITCHING
-// =====================================
-
-function showSignup() {
-    clearMessage();
-
-    signupForm.classList.add("active");
-    loginForm.classList.remove("active");
-
-    formTitle.textContent = "Create Account";
-    formSubtitle.textContent = "Join us for your next favorite moment.";
-
-    switchText.innerHTML =
-        `Already have an account?
-        <button type="button" id="showLogin">SIGN IN</button>`;
-
-    document.getElementById("showLogin")
-        .addEventListener("click", showLogin);
-}
-
-function showLogin() {
-    clearMessage();
-
-    loginForm.classList.add("active");
-    signupForm.classList.remove("active");
-
-    formTitle.textContent = "Welcome Back";
-    formSubtitle.textContent = "Your next coffee moment awaits.";
-
-    switchText.innerHTML =
-        `New to Starbucks?
-        <button type="button" id="showSignup">CREATE ACCOUNT</button>`;
-
-    document.getElementById("showSignup")
-        .addEventListener("click", showSignup);
-}
-
-document.getElementById("showLogin")
-    .addEventListener("click", showLogin);
-
-
-// =====================================
-// LOADING STATE
-// =====================================
-
-function setLoading(button, loading, originalText) {
-    button.disabled = loading;
-    button.textContent = loading ? "PLEASE WAIT..." : originalText;
-}
-
-
-// =====================================
-// ERROR HANDLING
-// =====================================
-
-function getErrorMessage(error) {
-
-    const errors = {
-        "auth/email-already-in-use":
-            "This email already has an account. Please sign in.",
-
-        "auth/invalid-email":
-            "Please enter a valid email address.",
-
-        "auth/weak-password":
-            "Please choose a stronger password.",
-
-        "auth/user-not-found":
-            "No account was found with this email.",
-
-        "auth/wrong-password":
-            "Incorrect email or password.",
-
-        "auth/invalid-credential":
-            "Incorrect email or password.",
-
-        "auth/popup-closed-by-user":
-            "Google sign-in was cancelled.",
-
-        "auth/popup-blocked":
-            "Your browser blocked the Google sign-in window.",
-
-        "auth/network-request-failed":
-            "Network error. Please check your connection.",
-
-        "auth/too-many-requests":
-            "Too many attempts. Please try again later.",
-
-        "auth/unauthorized-domain":
-            "This website domain is not authorized in Firebase."
-    };
-
-    return errors[error.code] ||
-        "Something went wrong. Please try again.";
-}
-
-
-// =====================================
-// REDIRECT
-// =====================================
-
+// REDIRECT FUNCTION
 function redirectToLanding() {
-    window.location.replace(LANDING_PAGE_URL);
+  window.location.replace(LANDING_PAGE_URL);
 }
 
+// LOADING STATE
+function setLoading(loading) {
+  isLoading = loading;
 
-// =====================================
-// SIGN UP
-// =====================================
+  submitButton.disabled = loading;
+  googleButton.disabled = loading;
 
-signupForm.addEventListener("submit", async (event) => {
+  submitButton.textContent = loading
+    ? "PLEASE WAIT..."
+    : isSignup
+      ? "CREATE ACCOUNT"
+      : "LOGIN";
+}
 
-    event.preventDefault();
-    clearMessage();
+// FIREBASE ERROR MESSAGES
+function getErrorMessage(error) {
+  const errors = {
+    "auth/email-already-in-use":
+      "This email is already registered. Please log in.",
 
-    const name = document.getElementById("signupName").value.trim();
-    const email = document.getElementById("signupEmail").value.trim();
-    const password = document.getElementById("signupPassword").value;
+    "auth/invalid-email":
+      "Please enter a valid email address.",
 
-    if (!name) {
-        showMessage("Please enter your full name.");
-        return;
-    }
+    "auth/weak-password":
+      "Password must contain at least 6 characters.",
 
-    if (password.length < 8) {
-        showMessage("Password must contain at least 8 characters.");
-        return;
-    }
+    "auth/user-not-found":
+      "No account found with this email.",
 
-    setLoading(signupBtn, true, "CREATE ACCOUNT ↗");
+    "auth/wrong-password":
+      "Incorrect password.",
 
-    try {
+    "auth/invalid-credential":
+      "Incorrect email or password.",
 
-        const userCredential = await createUserWithEmailAndPassword(
-            auth,
-            email,
-            password
-        );
+    "auth/popup-closed-by-user":
+      "Google sign-in was cancelled.",
 
-        await updateProfile(userCredential.user, {
-            displayName: name
-        });
+    "auth/popup-blocked":
+      "Please allow popups in your browser.",
 
-        showMessage(
-            "Account created successfully! Redirecting...",
-            "success"
-        );
+    "auth/unauthorized-domain":
+      "This domain is not authorized in Firebase.",
 
-        setTimeout(redirectToLanding, 1200);
+    "auth/network-request-failed":
+      "Check your internet connection.",
 
-    } catch (error) {
+    "auth/too-many-requests":
+      "Too many attempts. Please try again later."
+  };
 
-        showMessage(getErrorMessage(error));
+  return errors[error.code] || "Something went wrong. Please try again.";
+}
 
-        setLoading(signupBtn, false, "CREATE ACCOUNT ↗");
+// SWITCH BETWEEN SIGNUP AND LOGIN
+function setMode(signup) {
+  isSignup = signup;
 
-    }
+  signupTab.classList.toggle("active", signup);
+  loginTab.classList.toggle("active", !signup);
 
+  nameField.classList.toggle("hidden", !signup);
+  forgotPassword.classList.toggle("hidden", signup);
+
+  fullName.required = signup;
+
+  formTitle.textContent = signup
+    ? "Create Account"
+    : "Welcome Back";
+
+  formSubtitle.textContent = signup
+    ? "Join us and make every coffee moment count."
+    : "Log in to continue your coffee experience.";
+
+  submitButton.textContent = signup
+    ? "CREATE ACCOUNT"
+    : "LOGIN";
+
+  switchNote.firstChild.textContent = signup
+    ? "Already have an account? "
+    : "Don't have an account? ";
+
+  switchButton.textContent = signup
+    ? "Log in"
+    : "Sign up";
+
+  password.autocomplete = signup
+    ? "new-password"
+    : "current-password";
+
+  showMessage("");
+}
+
+signupTab.addEventListener("click", () => setMode(true));
+loginTab.addEventListener("click", () => setMode(false));
+
+switchButton.addEventListener("click", () => {
+  setMode(!isSignup);
 });
 
+// EMAIL SIGNUP AND LOGIN
+authForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
 
-// =====================================
-// LOGIN
-// =====================================
+  if (isLoading) return;
 
-loginForm.addEventListener("submit", async (event) => {
+  const userEmail = email.value.trim();
+  const userPassword = password.value;
+  const displayName = fullName.value.trim();
 
-    event.preventDefault();
-    clearMessage();
+  if (!userEmail || !userPassword) {
+    showMessage("Please complete the required fields.");
+    return;
+  }
 
-    const email = document.getElementById("loginEmail").value.trim();
-    const password = document.getElementById("loginPassword").value;
+  if (isSignup && !displayName) {
+    showMessage("Please enter your full name.");
+    return;
+  }
 
-    setLoading(loginBtn, true, "SIGN IN ↗");
+  if (userPassword.length < 6) {
+    showMessage("Password must contain at least 6 characters.");
+    return;
+  }
 
-    try {
+  setLoading(true);
 
-        await signInWithEmailAndPassword(auth, email, password);
+  try {
+    if (isSignup) {
+      // CREATE NEW ACCOUNT
+      const result = await createUserWithEmailAndPassword(
+        auth,
+        userEmail,
+        userPassword
+      );
 
-        showMessage(
-            "Welcome back! Redirecting...",
-            "success"
-        );
+      // SAVE USER NAME
+      await updateProfile(result.user, {
+        displayName: displayName
+      });
 
-        setTimeout(redirectToLanding, 1200);
+      showMessage(
+        "Account created successfully! Redirecting...",
+        true
+      );
 
-    } catch (error) {
+    } else {
+      // LOGIN EXISTING ACCOUNT
+      await signInWithEmailAndPassword(
+        auth,
+        userEmail,
+        userPassword
+      );
 
-        showMessage(getErrorMessage(error));
-
-        setLoading(loginBtn, false, "SIGN IN ↗");
-
+      showMessage(
+        "Login successful! Redirecting...",
+        true
+      );
     }
 
+    // AUTOMATIC REDIRECT
+    redirectToLanding();
+
+  } catch (error) {
+    showMessage(getErrorMessage(error));
+    setLoading(false);
+  }
 });
 
+// GOOGLE SIGN-IN
+googleButton.addEventListener("click", async () => {
+  if (isLoading) return;
 
-// =====================================
-// GOOGLE SIGN IN
-// =====================================
+  setLoading(true);
 
-googleBtn.addEventListener("click", async () => {
+  try {
+    await signInWithPopup(auth, googleProvider);
 
-    clearMessage();
+    showMessage(
+      "Google sign-in successful! Redirecting...",
+      true
+    );
 
-    setLoading(googleBtn, true, "CONNECTING TO GOOGLE...");
+    redirectToLanding();
 
-    try {
-
-        await signInWithPopup(auth, googleProvider);
-
-        showMessage(
-            "Google sign-in successful! Redirecting...",
-            "success"
-        );
-
-        setTimeout(redirectToLanding, 1200);
-
-    } catch (error) {
-
-        showMessage(getErrorMessage(error));
-
-        setLoading(
-            googleBtn,
-            false,
-            "G  CONTINUE WITH GOOGLE"
-        );
-
-    }
-
+  } catch (error) {
+    showMessage(getErrorMessage(error));
+    setLoading(false);
+  }
 });
 
-
-// =====================================
-// PASSWORD VISIBILITY
-// =====================================
-
-document.querySelectorAll(".toggle-password").forEach(button => {
-
-    button.addEventListener("click", () => {
-
-        const input = document.getElementById(button.dataset.target);
-
-        const visible = input.type === "text";
-
-        input.type = visible ? "password" : "text";
-
-        button.textContent = visible ? "SHOW" : "HIDE";
-
-    });
-
-});
-
-
-// =====================================
 // FORGOT PASSWORD
-// =====================================
+forgotPassword.addEventListener("click", async (event) => {
+  event.preventDefault();
 
-document.getElementById("forgotPassword")
-.addEventListener("click", async (event) => {
+  const userEmail = email.value.trim();
 
-    event.preventDefault();
-    clearMessage();
+  if (!userEmail) {
+    showMessage("Enter your email address first.");
+    email.focus();
+    return;
+  }
 
-    const email = document.getElementById("loginEmail").value.trim();
+  try {
+    await sendPasswordResetEmail(auth, userEmail);
 
-    if (!email) {
-        showMessage("Enter your email address first.");
-        return;
-    }
+    showMessage(
+      "Password reset email sent. Check your inbox.",
+      true
+    );
 
-    try {
+  } catch (error) {
+    showMessage(getErrorMessage(error));
+  }
+});
 
-        await sendPasswordResetEmail(auth, email);
+// SHOW AND HIDE PASSWORD
+document.querySelectorAll(".show-password").forEach(button => {
+  button.addEventListener("click", () => {
+    const target = document.getElementById(
+      button.dataset.target
+    );
 
-        showMessage(
-            "Password reset email sent. Check your inbox.",
-            "success"
-        );
+    const show = target.type === "password";
 
-    } catch (error) {
-
-        showMessage(getErrorMessage(error));
-
-    }
-
+    target.type = show ? "text" : "password";
+    button.textContent = show ? "HIDE" : "SHOW";
+  });
 });
