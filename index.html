@@ -4,680 +4,416 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#006241">
-
-<title>STARBUCKS® | Your Coffee Journey Starts Here</title>
+<meta name="theme-color" content="#f5f2e9">
+<title>STARBUCKS | Create Your Account</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 
 <style>
-:root {
-    --green: #006241;
-    --dark: #003d2b;
-    --cream: #f4f0e6;
-    --white: #fffdf7;
-    --gold: #b99a62;
-    --text: #183b2d;
+:root{
+  --green:#006241;
+  --deep:#10372b;
+  --cream:#f5f2e9;
+  --gold:#c4a46c;
+  --muted:#77847a;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  min-height:100vh;
+  font-family:'DM Sans',sans-serif;
+  background:var(--cream);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:25px;
+  overflow-x:hidden;
+}
+body:before,body:after{
+  content:"";
+  position:fixed;
+  width:400px;
+  height:400px;
+  border-radius:50%;
+  filter:blur(90px);
+  opacity:.22;
+  z-index:-1;
+  animation:float 9s ease-in-out infinite alternate;
+}
+body:before{background:#7eaa8b;top:-170px;left:-150px}
+body:after{background:#d7b87d;bottom:-170px;right:-150px;animation-delay:2s}
+@keyframes float{to{transform:translate(60px,50px) scale(1.15)}}
+
+a{text-decoration:none;color:inherit}
+button,input{font:inherit}
+
+.wrapper{
+  width:min(1050px,100%);
+  min-height:660px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  background:#fff;
+  border-radius:25px;
+  overflow:hidden;
+  box-shadow:0 35px 100px #183d2b20;
+  animation:appear .9s ease both;
+}
+@keyframes appear{
+  from{opacity:0;transform:translateY(30px)}
+  to{opacity:1;transform:translateY(0)}
 }
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+.visual{
+  position:relative;
+  min-height:660px;
+  padding:48px;
+  color:white;
+  background:
+  linear-gradient(180deg,rgba(9,37,27,.25),rgba(9,37,27,.94)),
+  url("https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=1200&q=85") center/cover;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  overflow:hidden;
+}
+.visual:after{
+  content:"";
+  position:absolute;
+  width:370px;
+  height:370px;
+  border:1px solid #ffffff55;
+  border-radius:50%;
+  right:-170px;
+  bottom:70px;
+  box-shadow:0 0 0 35px #ffffff10,0 0 0 70px #ffffff08;
+}
+.brand{
+  font-size:20px;
+  font-weight:700;
+  letter-spacing:5px;
+  position:relative;
+  z-index:2;
+}
+.visual-content{position:relative;z-index:2}
+.visual-content small{
+  color:var(--gold);
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:4px;
+}
+.visual h1{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(43px,5vw,65px);
+  line-height:1.08;
+  margin:20px 0;
+}
+.visual p{
+  color:#dce7df;
+  max-width:350px;
+  line-height:1.9;
+  font-size:14px;
+}
+.visual-footer{
+  position:relative;
+  z-index:2;
+  color:#d7e1d9;
+  font-size:10px;
+  letter-spacing:3px;
 }
 
-body {
-    min-height: 100vh;
-    background: var(--cream);
-    color: var(--text);
-    font-family: 'DM Sans', sans-serif;
-    display: flex;
-    flex-direction: column;
-    overflow-x: hidden;
+.form-side{
+  padding:48px 55px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
 }
-
-/* BACKGROUND */
-
-.background {
-    position: fixed;
-    inset: 0;
-    overflow: hidden;
-    pointer-events: none;
-    z-index: 0;
+.back{
+  display:inline-block;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:1px;
+  color:var(--green);
+  margin-bottom:35px;
+  transition:.3s;
 }
-
-.orb {
-    position: absolute;
-    border-radius: 50%;
-    background: rgba(185,154,98,.13);
-    filter: blur(2px);
-    animation: floatOrb 10s ease-in-out infinite;
+.back:hover{transform:translateX(-5px)}
+.form-side h2{
+  font-family:'Playfair Display',serif;
+  font-size:39px;
+  color:var(--deep);
+  margin-bottom:8px;
 }
-
-.orb.one {
-    width: 350px;
-    height: 350px;
-    top: -120px;
-    left: -100px;
+.subtitle{
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.7;
+  margin-bottom:26px;
 }
-
-.orb.two {
-    width: 250px;
-    height: 250px;
-    bottom: -80px;
-    right: -50px;
-    animation-delay: -4s;
+.tabs{
+  display:flex;
+  padding:5px;
+  border-radius:40px;
+  background:#f0f3ed;
+  margin-bottom:25px;
 }
-
-.orb.three {
-    width: 120px;
-    height: 120px;
-    top: 50%;
-    left: 45%;
-    animation-delay: -6s;
+.tabs button{
+  width:50%;
+  padding:12px;
+  border:0;
+  background:transparent;
+  color:#78847a;
+  border-radius:40px;
+  cursor:pointer;
+  font-size:12px;
+  font-weight:700;
+  transition:.3s;
 }
-
-@keyframes floatOrb {
-    0%,100% { transform: translate(0,0); }
-    50% { transform: translate(35px,-35px); }
+.tabs button.active{
+  background:var(--green);
+  color:white;
+  box-shadow:0 5px 15px #00624130;
 }
-
-/* HEADER */
-
-header {
-    position: relative;
-    z-index: 2;
-    padding: 28px 8%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+.field{margin-bottom:16px}
+.field label{
+  display:block;
+  font-size:10px;
+  letter-spacing:1.5px;
+  font-weight:700;
+  color:#53665a;
+  margin-bottom:8px;
 }
-
-.logo {
-    font-weight: 800;
-    letter-spacing: 2px;
-    color: var(--green);
-    font-size: 18px;
-    text-decoration: none;
-    display: flex;
-    gap: 10px;
-    align-items: center;
+.field input{
+  width:100%;
+  padding:14px 15px;
+  border:1px solid #e1e7df;
+  border-radius:10px;
+  outline:none;
+  background:#fbfcfa;
+  font-size:13px;
+  transition:.25s;
 }
-
-.logo-icon {
-    font-size: 28px;
+.field input:focus{
+  border-color:var(--green);
+  box-shadow:0 0 0 3px #00624115;
 }
-
-.back-link {
-    font-size: 10px;
-    letter-spacing: 1.5px;
-    font-weight: 700;
-    text-decoration: none;
-    color: var(--green);
-    border-bottom: 1px solid var(--gold);
-    padding-bottom: 5px;
+.password-wrap{position:relative}
+.password-wrap input{padding-right:60px}
+.show-password{
+  position:absolute;
+  right:13px;
+  top:50%;
+  transform:translateY(-50%);
+  background:none;
+  border:0;
+  color:var(--green);
+  font-size:10px;
+  font-weight:700;
+  cursor:pointer;
 }
-
-/* MAIN */
-
-main {
-    flex: 1;
-    position: relative;
-    z-index: 1;
-    display: grid;
-    grid-template-columns: 1fr 470px;
-    align-items: center;
-    gap: 70px;
-    max-width: 1250px;
-    width: 100%;
-    margin: auto;
-    padding: 45px 8%;
+.forgot{
+  display:block;
+  text-align:right;
+  color:var(--green);
+  font-size:11px;
+  margin:-5px 0 18px;
 }
-
-/* INTRO */
-
-.intro {
-    animation: enterLeft 1s ease both;
+.primary{
+  width:100%;
+  border:0;
+  border-radius:40px;
+  padding:15px;
+  background:var(--green);
+  color:white;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:1.5px;
+  cursor:pointer;
+  transition:.3s;
 }
-
-.eyebrow {
-    color: var(--gold);
-    font-size: 10px;
-    font-weight: 800;
-    letter-spacing: 3px;
-    margin-bottom: 25px;
+.primary:hover{background:var(--deep);transform:translateY(-3px)}
+.primary:disabled{opacity:.6;cursor:wait;transform:none}
+.google{
+  width:100%;
+  padding:14px;
+  border:1px solid #e0e5de;
+  border-radius:40px;
+  background:white;
+  color:#34443a;
+  font-size:12px;
+  font-weight:700;
+  cursor:pointer;
+  transition:.3s;
 }
-
-.intro h1 {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(55px, 6vw, 82px);
-    line-height: 1;
-    letter-spacing: -3px;
-    color: var(--green);
+.google:hover{background:#f4f7f2;border-color:var(--green)}
+.google:disabled{opacity:.6;cursor:wait}
+.divider{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  color:#9aa39b;
+  font-size:10px;
+  margin:19px 0;
 }
-
-.intro h1 i {
-    color: var(--gold);
+.divider:before,.divider:after{
+  content:"";
+  height:1px;
+  background:#e6eae4;
+  flex:1;
 }
-
-.intro-description {
-    max-width: 410px;
-    margin-top: 25px;
-    color: #777467;
-    line-height: 1.9;
-    font-size: 13px;
+.message{
+  min-height:20px;
+  font-size:11px;
+  line-height:1.6;
+  color:#b23b3b;
+  margin-top:10px;
 }
-
-.intro-image {
-    margin-top: 45px;
-    width: 100%;
-    max-width: 390px;
-    height: 180px;
-    overflow: hidden;
-    border-radius: 4px;
-    position: relative;
+.message.success{color:var(--green)}
+.switch-note{
+  text-align:center;
+  font-size:11px;
+  color:#7b877e;
+  margin-top:22px;
 }
-
-.intro-image img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    animation: imageReveal 1.5s ease both;
-    transition: transform .8s;
+.switch-note button{
+  border:0;
+  background:none;
+  color:var(--green);
+  font-weight:700;
+  cursor:pointer;
 }
-
-.intro-image:hover img {
-    transform: scale(1.08);
+.terms{
+  text-align:center;
+  color:#a2aaa2;
+  font-size:10px;
+  line-height:1.7;
+  margin-top:18px;
 }
+.hidden{display:none!important}
 
-@keyframes imageReveal {
-    from {
-        opacity: 0;
-        transform: scale(1.2);
-        clip-path: inset(0 100% 0 0);
-    }
-    to {
-        opacity: 1;
-        transform: scale(1);
-        clip-path: inset(0 0 0 0);
-    }
+@media(max-width:760px){
+  body{padding:12px}
+  .wrapper{grid-template-columns:1fr;max-width:480px}
+  .visual{min-height:240px;padding:28px}
+  .visual h1{font-size:39px}
+  .visual p{font-size:12px}
+  .visual-footer{margin-top:25px}
+  .form-side{padding:35px 27px}
+  .back{margin-bottom:28px}
 }
-
-@keyframes enterLeft {
-    from {
-        opacity: 0;
-        transform: translateX(-45px);
-    }
-    to {
-        opacity: 1;
-        transform: translateX(0);
-    }
-}
-
-/* AUTH CARD */
-
-.auth-card {
-    background: var(--white);
-    padding: 42px;
-    box-shadow: 0 25px 80px rgba(0,0,0,.08);
-    border: 1px solid rgba(185,154,98,.3);
-    animation: enterCard 1s .15s ease both;
-    position: relative;
-}
-
-@keyframes enterCard {
-    from {
-        opacity: 0;
-        transform: translateY(45px) scale(.96);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-    }
-}
-
-.card-top {
-    text-align: center;
-    margin-bottom: 30px;
-}
-
-.card-symbol {
-    color: var(--green);
-    font-size: 30px;
-    margin-bottom: 12px;
-}
-
-.card-top h2 {
-    font-family: 'Playfair Display', serif;
-    color: var(--green);
-    font-size: 32px;
-}
-
-.card-top p {
-    color: #928b7c;
-    font-size: 11px;
-    margin-top: 8px;
-}
-
-/* FORM */
-
-.form {
-    display: none;
-}
-
-.form.active {
-    display: block;
-    animation: formEnter .5s ease both;
-}
-
-@keyframes formEnter {
-    from {
-        opacity: 0;
-        transform: translateY(12px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-.input-group {
-    margin-bottom: 18px;
-}
-
-.input-group label {
-    display: block;
-    color: var(--green);
-    font-size: 10px;
-    font-weight: 800;
-    letter-spacing: 1.3px;
-    margin-bottom: 9px;
-}
-
-.input-group input {
-    width: 100%;
-    height: 49px;
-    border: 1px solid #ddd6c8;
-    background: transparent;
-    padding: 0 15px;
-    font-family: inherit;
-    font-size: 12px;
-    color: var(--text);
-    outline: none;
-    transition: .3s;
-}
-
-.input-group input:focus {
-    border-color: var(--green);
-    box-shadow: 0 0 0 3px rgba(0,98,65,.08);
-}
-
-.input-group input::placeholder {
-    color: #aaa393;
-}
-
-.password-wrap {
-    position: relative;
-}
-
-.password-wrap input {
-    padding-right: 65px;
-}
-
-.toggle-password {
-    position: absolute;
-    right: 12px;
-    top: 50%;
-    transform: translateY(-50%);
-    border: none;
-    background: transparent;
-    color: var(--green);
-    font-size: 10px;
-    cursor: pointer;
-    font-weight: 700;
-}
-
-/* BUTTONS */
-
-.submit-btn {
-    width: 100%;
-    height: 52px;
-    border: none;
-    background: var(--green);
-    color: white;
-    font-size: 10px;
-    letter-spacing: 2px;
-    font-weight: 800;
-    cursor: pointer;
-    margin-top: 8px;
-    transition: .35s;
-    position: relative;
-    overflow: hidden;
-}
-
-.submit-btn:hover {
-    background: var(--dark);
-    transform: translateY(-3px);
-    box-shadow: 0 12px 25px rgba(0,98,65,.18);
-}
-
-.submit-btn:disabled {
-    opacity: .65;
-    cursor: wait;
-    transform: none;
-}
-
-.divider {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    color: #a69e8e;
-    font-size: 9px;
-    letter-spacing: 1px;
-    margin: 22px 0;
-}
-
-.divider::before,
-.divider::after {
-    content: "";
-    height: 1px;
-    flex: 1;
-    background: #e4dfd4;
-}
-
-.google-btn {
-    width: 100%;
-    height: 49px;
-    border: 1px solid #ddd6c8;
-    background: transparent;
-    color: var(--green);
-    font-size: 10px;
-    font-weight: 800;
-    letter-spacing: 1px;
-    cursor: pointer;
-    transition: .3s;
-}
-
-.google-btn:hover {
-    background: #f2eee5;
-    border-color: var(--green);
-}
-
-.switch-text {
-    text-align: center;
-    font-size: 11px;
-    color: #928b7c;
-    margin-top: 25px;
-}
-
-.switch-text button {
-    border: none;
-    background: none;
-    color: var(--green);
-    font-weight: 800;
-    cursor: pointer;
-    font-size: 11px;
-}
-
-.message {
-    display: none;
-    padding: 12px;
-    font-size: 11px;
-    line-height: 1.6;
-    margin-bottom: 18px;
-    text-align: center;
-}
-
-.message.error {
-    display: block;
-    background: #f9e8e5;
-    color: #a33b2e;
-}
-
-.message.success {
-    display: block;
-    background: #e5f1e8;
-    color: var(--green);
-}
-
-.forgot {
-    display: block;
-    text-align: right;
-    color: var(--green);
-    font-size: 10px;
-    text-decoration: none;
-    margin-top: -7px;
-    margin-bottom: 17px;
-}
-
-/* FOOTER */
-
-footer {
-    position: relative;
-    z-index: 1;
-    padding: 25px 8%;
-    display: flex;
-    justify-content: space-between;
-    gap: 15px;
-    flex-wrap: wrap;
-    color: #958e7e;
-    font-size: 9px;
-    letter-spacing: 1.5px;
-}
-
-/* RESPONSIVE */
-
-@media(max-width: 900px) {
-    main {
-        grid-template-columns: 1fr;
-        max-width: 600px;
-        gap: 45px;
-    }
-
-    .intro {
-        text-align: center;
-    }
-
-    .intro-description,
-    .intro-image {
-        margin-left: auto;
-        margin-right: auto;
-    }
-
-    .intro-image {
-        display: none;
-    }
-}
-
-@media(max-width: 520px) {
-    header {
-        padding: 22px 6%;
-    }
-
-    main {
-        padding: 35px 6%;
-    }
-
-    .intro h1 {
-        font-size: 58px;
-    }
-
-    .auth-card {
-        padding: 30px 23px;
-    }
-
-    .card-top h2 {
-        font-size: 28px;
-    }
-
-    footer {
-        padding: 25px 6%;
-        justify-content: center;
-        text-align: center;
-    }
-}
-
-@media(prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
-        animation-duration: .01ms !important;
-        transition-duration: .01ms !important;
-    }
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{animation:none!important;transition:none!important}
 }
 </style>
 </head>
 
 <body>
 
-<div class="background">
-    <div class="orb one"></div>
-    <div class="orb two"></div>
-    <div class="orb three"></div>
+<div class="wrapper">
+
+  <section class="visual">
+    <div class="brand">STARBUCKS</div>
+
+    <div class="visual-content">
+      <small>YOUR COFFEE. YOUR MOMENT.</small>
+      <h1>Make Every Moment Special.</h1>
+      <p>
+        Discover your favorite coffee moments.
+        Create your account and enjoy a more personal experience.
+      </p>
+    </div>
+
+    <div class="visual-footer">GOOD THINGS BEGIN WITH COFFEE.</div>
+  </section>
+
+  <section class="form-side">
+
+    <a class="back" href="https://sites.google.com/view/kirvynanual/home">
+      ← BACK TO HOME
+    </a>
+
+    <h2 id="formTitle">Create Account</h2>
+    <p class="subtitle" id="formSubtitle">
+      Join us and make every coffee moment count.
+    </p>
+
+    <div class="tabs">
+      <button type="button" id="signupTab" class="active">SIGN UP</button>
+      <button type="button" id="loginTab">LOGIN</button>
+    </div>
+
+    <form id="authForm">
+
+      <div class="field" id="nameField">
+        <label for="fullName">FULL NAME</label>
+        <input
+          id="fullName"
+          type="text"
+          placeholder="Enter your full name"
+          autocomplete="name"
+        >
+      </div>
+
+      <div class="field">
+        <label for="email">EMAIL ADDRESS</label>
+        <input
+          id="email"
+          type="email"
+          placeholder="Enter your email"
+          autocomplete="email"
+          required
+        >
+      </div>
+
+      <div class="field">
+        <label for="password">PASSWORD</label>
+        <div class="password-wrap">
+          <input
+            id="password"
+            type="password"
+            placeholder="Minimum 6 characters"
+            minlength="6"
+            autocomplete="new-password"
+            required
+          >
+          <button
+            type="button"
+            class="show-password"
+            data-target="password"
+          >SHOW</button>
+        </div>
+      </div>
+
+      <a href="#" id="forgotPassword" class="forgot hidden">
+        Forgot password?
+      </a>
+
+      <button type="submit" class="primary" id="submitButton">
+        CREATE ACCOUNT
+      </button>
+
+      <div class="message" id="message" role="status" aria-live="polite"></div>
+
+    </form>
+
+    <div class="divider">OR CONTINUE WITH</div>
+
+    <button type="button" class="google" id="googleButton">
+      G &nbsp; Continue with Google
+    </button>
+
+    <p class="switch-note" id="switchNote">
+      Already have an account?
+      <button type="button" id="switchButton">Log in</button>
+    </p>
+
+    <p class="terms">
+      By continuing, you agree to our terms and privacy policy.
+    </p>
+
+  </section>
 </div>
-
-<header>
-    <a href="#" class="logo">
-        <span class="logo-icon">✳</span>
-        STARBUCKS
-    </a>
-
-    <a href="YOUR-LANDING-PAGE-URL" class="back-link">
-        BACK TO HOME ↗
-    </a>
-</header>
-
-<main>
-
-    <section class="intro">
-        <p class="eyebrow">WELCOME TO STARBUCKS®</p>
-
-        <h1>
-            Your day.<br>
-            Your coffee.<br>
-            <i>Your moment.</i>
-        </h1>
-
-        <p class="intro-description">
-            Create your account and make every coffee moment
-            a little more special. Your Starbucks journey
-            starts with one simple step.
-        </p>
-
-        <div class="intro-image">
-            <img
-            src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=900"
-            alt="Warm coffee shop atmosphere">
-        </div>
-    </section>
-
-    <section class="auth-card">
-
-        <div class="card-top">
-            <div class="card-symbol">✳</div>
-            <h2 id="formTitle">Create Account</h2>
-            <p id="formSubtitle">Join us for your next favorite moment.</p>
-        </div>
-
-        <div id="message" class="message"></div>
-
-        <!-- SIGN UP -->
-
-        <form id="signupForm" class="form active">
-
-            <div class="input-group">
-                <label for="signupName">FULL NAME</label>
-                <input
-                    type="text"
-                    id="signupName"
-                    placeholder="Enter your full name"
-                    autocomplete="name"
-                    required>
-            </div>
-
-            <div class="input-group">
-                <label for="signupEmail">EMAIL ADDRESS</label>
-                <input
-                    type="email"
-                    id="signupEmail"
-                    placeholder="you@example.com"
-                    autocomplete="email"
-                    required>
-            </div>
-
-            <div class="input-group">
-                <label for="signupPassword">PASSWORD</label>
-                <div class="password-wrap">
-                    <input
-                        type="password"
-                        id="signupPassword"
-                        placeholder="At least 8 characters"
-                        autocomplete="new-password"
-                        minlength="8"
-                        required>
-                    <button type="button" class="toggle-password" data-target="signupPassword">SHOW</button>
-                </div>
-            </div>
-
-            <button type="submit" class="submit-btn" id="signupBtn">
-                CREATE ACCOUNT ↗
-            </button>
-
-        </form>
-
-        <!-- LOGIN -->
-
-        <form id="loginForm" class="form">
-
-            <div class="input-group">
-                <label for="loginEmail">EMAIL ADDRESS</label>
-                <input
-                    type="email"
-                    id="loginEmail"
-                    placeholder="you@example.com"
-                    autocomplete="email"
-                    required>
-            </div>
-
-            <div class="input-group">
-                <label for="loginPassword">PASSWORD</label>
-                <div class="password-wrap">
-                    <input
-                        type="password"
-                        id="loginPassword"
-                        placeholder="Enter your password"
-                        autocomplete="current-password"
-                        required>
-                    <button type="button" class="toggle-password" data-target="loginPassword">SHOW</button>
-                </div>
-            </div>
-
-            <a href="#" class="forgot" id="forgotPassword">Forgot password?</a>
-
-            <button type="submit" class="submit-btn" id="loginBtn">
-                SIGN IN ↗
-            </button>
-
-        </form>
-
-        <div class="divider">OR CONTINUE WITH</div>
-
-        <button type="button" class="google-btn" id="googleBtn">
-            G  CONTINUE WITH GOOGLE
-        </button>
-
-        <p class="switch-text" id="switchText">
-            Already have an account?
-            <button type="button" id="showLogin">SIGN IN</button>
-        </p>
-
-    </section>
-
-</main>
-
-<footer>
-    <span>STARBUCKS® — YOUR DAILY MOMENT.</span>
-    <span>© 2026 STARBUCKS CONCEPT PAGE.</span>
-</footer>
 
 <script type="module" src="./script.js"></script>
 
